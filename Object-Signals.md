@@ -34,9 +34,11 @@ To disconnect a signal (say, for overriding an inherited signal), use the ``.Des
 ## Enemies (global)
 * ``enemyStomped``
     > Arguments:
+
           - ``hit_p`` The instance ID of the player who stomped the enemy.
 * ``enemyCollideplayer``
     > Arguments:
+
           - ``hit_p`` The instance ID of the player who collided with the enemy.
 * ``enemyFireballed``
 > Arguments:
