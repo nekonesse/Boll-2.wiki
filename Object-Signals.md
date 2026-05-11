@@ -17,10 +17,29 @@ if (coll) {
 ```gml
 var enemy = check_hitbox_on_hitbox(id, oEnemy);
 if (enemy) {
-    //enemyShelled takes in two arguments,
-    //the id of the object that collides with the enemy, 
-    //and the id of the player who threw the object
     //kickedplayer is a variable inside the object referencing the player's id
     enemy.enemyShelled.Emit(id, kickedplayer);
 }
 ```
+
+> Please note the listed features of signals below do not apply to objects made through the modded Custom Objects system, these will only work on objects made through the Gamemaker project.
+
+You can create a new signal inside of an object by calling ``new Signal()`` and assigning it to a variable.
+
+To connect a signal to a function, use the ``.Connect()`` function tied to the variable. You must use ``self`` as the first argument, and your function as the second argument. You can connect multiple functions to a single signal. (Good for objects that inherit signals!)
+
+To disconnect a signal (say, for overriding an inherited signal), use the ``.Destroy()`` function tied to the variable. This function takes in no arguments and will disconnect all previously connected functions. You can still connect new functions *after* the destroy function is called.
+
+# Object Signals
+## Enemies (global)
+* ``enemyStomped``
+* ``enemyCollidePlayer``
+* ``enemyFireballed``
+* ``enemyKilled``
+* ``enemyTurnAround``
+* ``enemyShelled``
+* ``enemyRolledInto``
+* ``enemyPounded``
+* ``enemyRespawn``
+* ``onThrown``
+* ``onPickup``
