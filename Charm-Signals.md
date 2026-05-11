@@ -6,14 +6,14 @@ If you want to emit a signal from the player, use ``sig`` as the variable, the s
 ## Examples:
 ### Emit the signal that will kill the player
 
-```
+```gml
 signal_emit(sig, "on_kill", charmName);
 ```
 
 ### Rolling into a collided enemy
 
 ```gml
-var coll=check_hitbox_on_hitbox(id, oEnemy); 
+var coll = check_hitbox_on_hitbox(id, oEnemy); 
 signal_emit(coll.enemyRolledInto, id);
 ```
 
