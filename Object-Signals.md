@@ -56,6 +56,14 @@ To disconnect a signal (say, for overriding an inherited signal), use the ``.Des
 * ``onPickup`` 
   - ``carry_p`` The player who picked up the enemy.
 
+## Koopa Troopas, Buzzy Beetles
+* ``koopaEscapeShell``
+
+## Shy Guys, Ice Snifit
+* ``onStunRecover``
+
+## Amps, Zappers
+* ``onConducted``
 
 ## Hittable Blocks (Generic)
 * ``blockHit``
@@ -63,6 +71,13 @@ To disconnect a signal (say, for overriding an inherited signal), use the ``.Des
   - ``obj`` The player who bumped the block
 * ``blockBumpFinished``
 * ``blockFinished``
+
+# Grabbable Blocks (Generic)
+* ``onThrown``
+  - ``thrown_p`` The player who threw the block.
+* ``onPickup`` 
+  - ``carry_p`` The player who picked up the block.
+* ``onBreak``
 
 ## Powerups (Generic)
 * ``itemCollected``
