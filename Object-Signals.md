@@ -9,6 +9,7 @@ You can emit another signal from a charm using the signal_emit function, using t
 if (enemy) {
     signal_emit(coll.enemyCollidePlayer, id);
 }```
+
 ### Emit the signal to hit an enemy with a shell (from an Object)
 
 ```var coll=check_hitbox_on_hitbox(id, oEnemy);
