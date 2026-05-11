@@ -5,7 +5,7 @@ If you want to emit a signal from the player, use ``sig`` as the variable, the s
 Examples:
 > Emit the signal that will kill the player
 
-``signal_emit(sig, "on_kill", charmName);``
+```signal_emit(sig, "on_kill", charmName);```
 
 > Rolling into a collided enemy
 
@@ -21,23 +21,23 @@ signal_emit(coll.enemyRolledInto, id);
 Used for initialization of charm/skin related things, most notably, Sprite Events and the Sound List.
 
 # Create
-``#define create``
+```#define create```
 Used when the player object is spawned in, usually used for defining charm-specific variables.
 
 # Step
-``#define step``
+```#define step```
 The main event, this runs every frame, this should be used for most of your behavior code, and is where stuff like the common charm functions are called.
 
 # Begin Step
-``#define step_begin``
+```#define step_begin```
 Behaves exactly like the Step event but runs before a frame starts.
 
 # End Step
-``#define step_end``
+```#define step_end```
 Behaves exactly like the Step event but runs after a frame has ended.
 
 # Draw
-``#define draw``
+```#define draw```
 Ran after the End Step event, it behaves very similarly but is specifically used for drawing graphics on the screen, you should try to minimize the amount of unnecessary checks/code ran here as that should be saved for the Step Event.
 
 Keep in mind this is executed *before* the skin's regular graphics are drawn.
@@ -45,85 +45,85 @@ Keep in mind this is executed *before* the skin's regular graphics are drawn.
 > Usually used for a charm's sprite managers. but they should probably get a new event specifically for sprite manager. because running this code in the draw event is kinda bad!
 
 # Update Frame
-``#define upd_frame``
+```#define upd_frame```
 Ran after the Draw event, but still before the skin's regular graphics are drawn.
 
 > Changing to a different animation in the Sprite Manager will reset the frame to 0, but this event allows you to overcome that!
 
 # Stop
-``#define stop``
+```#define stop```
 Ran when the stage ends.
 
 # Collide With Enemy
-``#define collide_with_enemy``
+```#define collide_with_enemy```
 Ran when the player touches an enemy*. Will not be executed if the Enemy Stomped signal is ran, instead.
 
 > Will not run if the enemy's phaseid is equal to the player's id, or the enemy can be grabbed and the player is available to grab the enemy,.
 
 # Enemy Stomped
-``#define enemy_stomped``
+```#define enemy_stomped```
 Ran when the player jumps onto an enemy*, Will not be ran if the Stomp Failed signal is called instead.
 
 > Will not run if the enemy's ``phaseid`` variable is equal to the player's ``id``, the enemy has the ``damage_on_contact`` variable set to true, the enemy has the ``no_stomping`` variable set to true, the player has their ``can_stomp`` variable set to false, or the player is under the effects of the starman.
 
 # Stomp Failed
-``#define stomp_failed``
+```#define stomp_failed```
 Ran under specific circumstances after specific enemies get stomped. Will cancel the execution of the Enemy Stomped signal.
 
 > Will not run under the same circumstances as the Enemy Stomped signal
 
 # Pound Failed
-``#define stomp_failed``
+```#define stomp_failed```
 Ran under specific circumstances after specific a enemy's ``enemyPounded`` signal gets called.
 
 # Hurt By Spike
-``#define hurt_by_spike``
+```#define hurt_by_spike```
 Ran when the player collides with an object that deems itself "spiky"
 
 > Hurt signals are split into different types, Good if you want to add something like a spike immunity to your character!
 
 # Electrocute
-``#define electrocute``
+```#define electrocute```
 Ran when the player first gets electrocuted by an object (i.e Amp)
 This is NOT the function for getting *hurt* by electrocution, for that, view the "Hurt By Electrocution" signal below.
 
 > Mainly used for setting up animation stuff
 
 # Hurt By Electrocution
-``#define hurt_by_electrocution``
+```#define hurt_by_electrocution```
 Ran when the player's electrocution animation (defined in the "Electrocute" signal) finishes.
 
 > Hurt signals are split into different types, Good if you want to add something like an electrocution immunity to your character!
 
 # Ramped
-``#define ramped``
+```#define ramped```
 Ran when the player ramps off of a slope collider with the ``ramp`` property checked.
 This signal can technically happen, but is basically unused in the main game currently. (Due to the ``ramp`` property bugging out collision with slopes)
 
 # Floor Land
-``#define floor_land``
+```#define floor_land```
 Ran when the player touches the ground for the first time after being midair.
 
 > This is used for resetting the player's vsp to 0 and other similar conditions (like resetting combo and creating dust particles)
 
 # Ceiling Bonk
-``#define ceil_bonk``
+```#define ceil_bonk```
 Ran when the player hits the ceiling while travelling upward.
 
 # Wall Hit
-``#define wall_hit``
+```#define wall_hit``
 Ran when the player hits a wall and they are moving.
 
 # Sprung Up
-``#define sprung_up``
+```#define sprung_up``
 Ran when the player gets sprung by an upwards facing spring.
 
 # Sprung Down
-``#define sprung_down``
+```#define sprung_down``
 Ran when the player gets sprung by a downwards facing spring.
 
 # Sprung Sideways
-``#define sprung_side``
+```#define sprung_side``
 Ran when the player gets sprung by a sideways facing spring.
 
 
