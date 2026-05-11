@@ -50,4 +50,4 @@ Ran when the player touches an enemy*. Will not be executed if the Enemy Stomped
 ``#define enemy_stomped``
 Ran when the player jumps onto an enemy*
 
-> Will not run if the enemy's phaseid is equal to the player's id, the enemy has the ``damage_on_contact`` variable set to true, the enemy has the ``no_stomping`` variable set to true, the player has their ``can_stomp`` variable set to true, and the player is not under the effects of the starman.
+> Will not run if the enemy's ``phaseid`` variable is equal to the player's id, the enemy has the ``damage_on_contact`` variable set to true, the enemy has the ``no_stomping`` variable set to true, the player has their ``can_stomp`` variable set to true, and the player is not under the effects of the starman.
