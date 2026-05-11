@@ -1,5 +1,14 @@
 'Signals' are the main events used to run code in custom characters. They basically act like functions and can be easily edited by adding a new "#define" with the signal name after it. All code typed under the define will be ran in that signal until you type the next #define. For example: ``#define collide_with_enemy``
 
+You can emit another signal from a charm using the ``signal_emit`` function, either another signal from the charm, or another object's signals.
+If you want to emit a signal from the player, use ``sig`` as the variable, the signal name as a string as the second argument, and then the ``charmName`` variable from same player as the third argument.
+Examples:
+> Emit the signal that will kill the player
+``signal_emit(sig, "on_kill", charmName);``
+> Rolling into a collided enemy
+```var coll=check_hitbox_on_hitbox(id, oEnemy);
+signal_emit(coll.enemyRolledInto, id);```
+
 #defines can be inserted into the charm's .gml file at any location, they do not have a specific order (though most vanilla characters usually share a similar pattern)
 
 # Data List
@@ -34,7 +43,7 @@ Keep in mind this is executed *before* the skin's regular graphics are drawn.
 ``#define upd_frame``
 Ran after the Draw event, but still before the skin's regular graphics are drawn.
 
-> Updating an animation in the Sprite Manager will reset the frame to 0, but this event allows you to overcome that!
+> Changing to a different animation in the Sprite Manager will reset the frame to 0, but this event allows you to overcome that!
 
 # Stop
 ``#define stop``
@@ -50,7 +59,7 @@ Ran when the player touches an enemy*. Will not be executed if the Enemy Stomped
 ``#define enemy_stomped``
 Ran when the player jumps onto an enemy*, Will not be ran if the Stomp Failed signal is called instead.
 
-> Will not run if the enemy's ``phaseid`` variable is equal to the player's ``id``, the enemy has the ``damage_on_contact`` variable set to true, the enemy has the ``no_stomping`` variable set to true, the player has their ``can_stomp`` variable set to false, and the player is not under the effects of the starman.
+> Will not run if the enemy's ``phaseid`` variable is equal to the player's ``id``, the enemy has the ``damage_on_contact`` variable set to true, the enemy has the ``no_stomping`` variable set to true, the player has their ``can_stomp`` variable set to false, or the player is under the effects of the starman.
 
 # Stomp Failed
 ``#define stomp_failed``
@@ -62,4 +71,54 @@ Ran under specific circumstances after specific enemies get stomped. Will cancel
 ``#define stomp_failed``
 Ran under specific circumstances after specific a enemy's ``enemyPounded`` signal gets called.
 
->>
+# Hurt By Spike
+``#define hurt_by_spike``
+Ran when the player collides with an object that deems itself "spiky"
+
+> Hurt signals are split into different types, Good if you want to add something like a spike immunity to your character!
+
+# Electrocute
+``#define electrocute``
+Ran when the player first gets electrocuted by an object (i.e Amp)
+This is NOT the function for getting *hurt* by electrocution, for that, view the "Hurt By Electrocution" signal below.
+
+> Mainly used for setting up animation stuff
+
+# Hurt By Electrocution
+``#define hurt_by_electrocution``
+Ran when the player's electrocution animation (defined in the "Electrocute" signal) finishes.
+
+> Hurt signals are split into different types, Good if you want to add something like an electrocution immunity to your character!
+
+# Ramped
+``#define ramped``
+Ran when the player ramps off of a slope collider with the ``ramp`` property checked.
+This signal can technically happen, but is basically unused in the main game currently. (Due to the ``ramp`` property bugging out collision with slopes)
+
+# Floor Land
+``#define floor_land``
+Ran when the player touches the ground for the first time after being midair.
+
+> This is used for resetting the player's vsp to 0 and other similar conditions (like resetting combo and creating dust particles)
+
+# Ceiling Bonk
+``#define ceil_bonk``
+Ran when the player hits the ceiling while travelling upward.
+
+# Wall Hit
+``#define wall_hit``
+Ran when the player hits a wall and they are moving.
+
+# Sprung Up
+``#define sprung_up``
+Ran when the player gets sprung by an upwards facing spring.
+
+# Sprung Down
+``#define sprung_down``
+Ran when the player gets sprung by a downwards facing spring.
+
+# Sprung Sideways
+``#define sprung_side``
+Ran when the player gets sprung by a sideways facing spring.
+
+
