@@ -19,6 +19,8 @@ signal_emit(coll.enemyRolledInto, id);
 
 #defines can be inserted into the charm's .gml file at any location, they do not have a specific order (though most vanilla characters usually share a similar pattern)
 
+You can also create your own custom signals! You can either use ``signal_create`` to make a new signal constructor tied to a variable, and emit that like you would with the regular ``sig`` variable, or you can just call ``signal_emit(sig, "custom_define", charmName)`` with the string argument set to whatever event you want to!
+
 # Data List
 ``#define datalist``
 Used for initialization of charm/skin related things, most notably, Sprite Events and the Sound List.
