@@ -48,6 +48,18 @@ Ran when the player touches an enemy*. Will not be executed if the Enemy Stomped
 
 # Enemy Stomped
 ``#define enemy_stomped``
-Ran when the player jumps onto an enemy*
+Ran when the player jumps onto an enemy*, Will not be ran if the Stomp Failed signal is called instead.
 
-> Will not run if the enemy's ``phaseid`` variable is equal to the player's ``id``, the enemy has the ``damage_on_contact`` variable set to true, the enemy has the ``no_stomping`` variable set to true, the player has their ``can_stomp`` variable set to true, and the player is not under the effects of the starman.
+> Will not run if the enemy's ``phaseid`` variable is equal to the player's ``id``, the enemy has the ``damage_on_contact`` variable set to true, the enemy has the ``no_stomping`` variable set to true, the player has their ``can_stomp`` variable set to false, and the player is not under the effects of the starman.
+
+# Stomp Failed
+``#define stomp_failed``
+Ran under specific circumstances after specific enemies get stomped. Will cancel the execution of the Enemy Stomped signal.
+
+> Will not run under the same circumstances as the Enemy Stomped signal
+
+# Pound Failed
+``#define stomp_failed``
+Ran under specific circumstances after specific a enemy's ``enemyPounded`` signal gets called.
+
+>>
