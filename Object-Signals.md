@@ -5,15 +5,13 @@ You can emit another signal from a charm using the signal_emit function, using t
 ## Examples
 ### Emit the signal to collide with an enemy (from a Charm)
 
-```
-var coll=check_hitbox_on_hitbox(id, oEnemy);
+```var coll=check_hitbox_on_hitbox(id, oEnemy);
 if (enemy) {
     signal_emit(coll.enemyCollidePlayer, id);
 }```
 ### Emit the signal to hit an enemy with a shell (from an Object)
 
-```
-var coll=check_hitbox_on_hitbox(id, oEnemy);
+```var coll=check_hitbox_on_hitbox(id, oEnemy);
 if (enemy) {
     //kickedplayer is a variable inside the object referencing the player's id
     enemy.enemyShelled.Emit(id, kickedplayer);
