@@ -20,6 +20,7 @@ signal_emit(coll.enemyRolledInto, id);
 #defines can be inserted into the charm's .gml file at any location, they do not have a specific order (though most vanilla characters usually share a similar pattern)
 
 You can also create your own custom signals! You can either use ``signal_create`` to make a new signal constructor tied to a variable, and emit that like you would with the regular ``sig`` variable, or you can just call ``signal_emit`` with the regular ``sig`` variable and the string argument set to whatever event you want to!
+
 It's not restricted to all the things listed below, that's the beauty of it! There's no need to initialize every #define for charms, they just need to have them listed in the .gml file and you can just call them at any time, and it doesn't cause an error if it doesn't exist! (meaning custom charm creators dont need to have every define listed, since not all of them are nessecary.)
 
 # Data List
