@@ -58,3 +58,13 @@ To disconnect a signal (say, for overriding an inherited signal), use the ``.Des
 
 
 ## Hittable Blocks (Generic)
+* ``blockHit``
+  - ``hit_p`` The direction the block is bumped (-1 for up, 1 for down)
+  - ``obj`` The player who bumped the block
+* ``blockBumpFinished``
+* ``blockFinished``
+
+## Powerups (Generic)
+* ``itemCollected``
+  - ``hit_p`` The player who collected the item.
+* ``escapeItemBox``
