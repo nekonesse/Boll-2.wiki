@@ -1,3 +1,3 @@
 'Signals' are the main events used to run code in custom characters. They basically act like functions and can be easily edited by adding a new "#define" with the signal name after it. All code typed under the define will be ran in that signal until you type the next #define. For example: ``#define collide_with_enemy``
 
-#defines can be inserted into the charm's .gml file at any location. they do not have a specific order (though most vanilla characters usually share a similar pattern)
+#defines can be inserted into the charm's .gml file at any location, they do not have a specific order (though most vanilla characters usually share a similar pattern)
