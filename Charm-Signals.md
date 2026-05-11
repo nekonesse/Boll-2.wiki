@@ -4,8 +4,11 @@ You can emit another signal from a charm using the ``signal_emit`` function, eit
 If you want to emit a signal from the player, use ``sig`` as the variable, the signal name as a string as the second argument, and then the ``charmName`` variable from same player as the third argument.
 Examples:
 > Emit the signal that will kill the player
+
 ``signal_emit(sig, "on_kill", charmName);``
+
 > Rolling into a collided enemy
+
 ``var coll=check_hitbox_on_hitbox(id, oEnemy); signal_emit(coll.enemyRolledInto, id);``
 
 #defines can be inserted into the charm's .gml file at any location, they do not have a specific order (though most vanilla characters usually share a similar pattern)
