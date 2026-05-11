@@ -127,4 +127,60 @@ Ran when the player gets sprung by a downwards facing spring.
 ```#define sprung_side```
 Ran when the player gets sprung by a sideways facing spring.
 
+# Enter Pipe
+``#define enter_pipe``
+Ran when the player first enters a pipe.
 
+> Mainly used for configuring animation related stuff. There is no need to include this in your charm if you don't want to.
+
+# Exit Pipe
+``#define exit_pipe``
+Ran when the player first exits from a pipe.
+
+> Mainly used for configuring animation related stuff. There is no need to include this in your charm if you don't want to.
+
+# Throw Object
+``#define throw_object``
+Ran when the player throws a held object in their hand.
+
+> Mainly used for configuring animation related stuff. But you can also use the ``grabbed_obj`` variable to access the instance id of the thrown object, which can be useful.
+
+# On Freeze
+``#define on_freeze``
+Ran when the player gets frozen into an ice cube by a hazard. (i.e Ice Snifit)
+
+> This should be used to reset state-specific things.
+
+# Start Boarding
+``#define start_boarding``
+Ran when the player first enters a Skateboard or Snowboard.
+
+> This should be used to reset state-specific things.
+
+# Mushroom (Item)
+``#define mushroom``
+Ran when the player collects a Super Mushroom.
+
+# Fire Flower (Item)
+``#define fireflower``
+Ran when the player collects a Fire Flower.
+
+# Thunder Flower (Item)
+``#define thunderflower``
+Ran when the player collects a Thunder Flower.
+
+# Star (Item)
+``#define star``
+Ran when the player collects a Super Star.
+
+# 1up (Item)
+``#define 1up``
+Ran when the player collects a 1UP Mushroom.
+
+# 3up (Item)
+``#define 3up``
+Ran when the player collects a 3UP Moon.
+
+# Poison Mushroom (Item)
+``#define poison``
+Ran when the player collects a Poison Mushroom.
