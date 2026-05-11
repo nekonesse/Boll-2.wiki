@@ -17,6 +17,9 @@ if (enemy) {
 ```
 var coll=check_hitbox_on_hitbox(id, oEnemy);
 if (enemy) {
+    //enemyShelled takes in two arguments,
+    //the id of the object that collides with the enemy, 
+    //and the id of the player who threw the object
     //kickedplayer is a variable inside the object referencing the player's id
     enemy.enemyShelled.Emit(id, kickedplayer);
 }
