@@ -111,19 +111,19 @@ Ran when the player touches the ground for the first time after being midair.
 Ran when the player hits the ceiling while travelling upward.
 
 # Wall Hit
-```#define wall_hit``
+```#define wall_hit```
 Ran when the player hits a wall and they are moving.
 
 # Sprung Up
-```#define sprung_up``
+```#define sprung_up```
 Ran when the player gets sprung by an upwards facing spring.
 
 # Sprung Down
-```#define sprung_down``
+```#define sprung_down```
 Ran when the player gets sprung by a downwards facing spring.
 
 # Sprung Sideways
-```#define sprung_side``
+```#define sprung_side```
 Ran when the player gets sprung by a sideways facing spring.
 
 
