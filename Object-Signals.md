@@ -72,7 +72,7 @@ To disconnect a signal (say, for overriding an inherited signal), use the ``.Des
 * ``blockBumpFinished``
 * ``blockFinished``
 
-# Grabbable Blocks (Generic)
+## Grabbable Blocks (Generic)
 * ``onThrown``
   - ``thrown_p`` The player who threw the block.
 * ``onPickup`` 
