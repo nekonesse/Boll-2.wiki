@@ -26,24 +26,35 @@ if (enemy) {
 
 You can create a new signal inside of an object by calling ``new Signal()`` and assigning it to a variable.
 
-To connect a signal to a function, use the ``.Connect()`` function tied to the variable. You must use ``self`` as the first argument, and your function as the second argument. You can connect multiple functions to a single signal. (Good for objects that inherit signals!)
+To connect a signal to a function, use the ``.Connect()`` function tied to the variable. You must use ``self`` as the first argument, and your function as the second argument. 
+You can connect multiple functions to a single signal. (Good for objects that inherit signals!)
 
 To disconnect a signal (say, for overriding an inherited signal), use the ``.Destroy()`` function tied to the variable. This function takes in no arguments and will disconnect all previously connected functions. You can still connect new functions *after* the destroy function is called.
 
 # Object Signals
-## Enemies (global)
+## Enemies (Generic)
 * ``enemyStomped``
-  - ``hit_p`` The instance ID of the player who stomped the enemy.
+  - ``hit_p`` The player who stomped the enemy.
 * ``enemyCollideplayer``
-  - ``hit_p`` The instance ID of the player who collided with the enemy.
+  - ``hit_p`` The player who collided with the enemy.
 * ``enemyFireballed``
-  - ``proj`` The instance ID of the projectile that hit the enemy.
-  - ``hit_p`` The instance ID of the player who threw the projectile.
+  - ``proj`` The projectile that hit the enemy.
+  - ``hit_p`` The player who threw the projectile.
 * ``enemyKilled``
+  - Currently unused
 * ``enemyTurnAround``
 * ``enemyShelled``
+  - ``hit_obj`` The shell that collided with the enemy.
+  - ``kick_p`` The player who threw the shell.
 * ``enemyRolledInto``
+  - ``hit_p`` The player who rolled into the enemy.
 * ``enemyPounded``
+  - ``hit_p`` The player who groundpounded into the enemy.
 * ``enemyRespawn``
 * ``onThrown``
-* ``onPickup``
+  - ``thrown_p`` The player who threw the enemy.
+* ``onPickup`` 
+  - ``carry_p`` The player who picked up the enemy.
+
+
+## Hittable Blocks (Generic)
