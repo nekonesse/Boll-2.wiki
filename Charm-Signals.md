@@ -9,7 +9,10 @@ Examples:
 
 > Rolling into a collided enemy
 
-``var coll=check_hitbox_on_hitbox(id, oEnemy); signal_emit(coll.enemyRolledInto, id);``
+```
+var coll=check_hitbox_on_hitbox(id, oEnemy); 
+signal_emit(coll.enemyRolledInto, id);
+```
 
 #defines can be inserted into the charm's .gml file at any location, they do not have a specific order (though most vanilla characters usually share a similar pattern)
 
