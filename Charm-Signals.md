@@ -240,7 +240,9 @@ Ran when the player collects a Super Star.
 Ran when the player collects a 1UP Mushroom.
 
 # 3up (Item)
-```#define 3up```
+```
+#define 3up
+```
 Ran when the player collects a 3UP Moon.
 
 # Poison Mushroom (Item)
