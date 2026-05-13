@@ -130,6 +130,18 @@ Ran when the player's electrocution animation (defined in the "Electrocute" sign
 
 > Hurt signals are split into different types, Good if you want to add something like an electrocution immunity to your character!
 
+# On Kill
+```
+#define on_kill
+```
+Ran when the player first dies.
+
+# Death
+```
+#define death
+```
+Ran while the player is dead. Replaces the step event.
+
 # Ramped
 ```
 #define ramped
