@@ -61,6 +61,12 @@ Keep in mind this is executed *before* the skin's regular graphics are drawn.
 
 > Usually used for a charm's sprite managers. but they should probably get a new event specifically for sprite manager. because running this code in the draw event is kinda bad!
 
+# Draw
+```
+#define draw_over
+```
+Ran after the Draw event, Keep in mind this is executed *after* the skin's regular graphics are drawn.
+
 # Update Frame
 ```
 #define upd_frame
