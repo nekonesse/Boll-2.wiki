@@ -3,8 +3,8 @@
 You can emit another signal from a charm using the ``signal_emit`` function, either another signal from the charm, or another object's signals.
 If you want to emit a signal from the player, use ``sig`` as the variable, the signal name as a string as the second argument, and then the ``charmName`` variable from same player as the third argument.
 
-## Examples:
-### Emit the signal that will kill the player
+# Examples:
+## Emit the signal that will kill the player
 
 ```gml
 signal_emit(sig, "on_kill", charmName);
